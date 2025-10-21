@@ -5,8 +5,8 @@ export async function POST(req){
     const {email, password} = await req.json();
 
     const { data, error } = await supabase.auth.signInWithPassword({
-        email: d.email,
-        password: d.password,
+        email: email,
+        password: password,
     });
 
     if(error){
