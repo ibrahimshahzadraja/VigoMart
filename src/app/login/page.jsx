@@ -1,7 +1,6 @@
 "use client"
 import React from "react"
 import { useForm } from "react-hook-form"
-import { supabase } from "@/supabase"
 
 export default function Login() {
     
@@ -13,17 +12,18 @@ export default function Login() {
     } = useForm()
 
     const onSubmit = async(d) => {
-        const { email, password } = d;
-        const { data, error } = await supabase.auth.signInWithPassword({
-            email,
-            password,
-        });
-        if (error) {
-            alert(error.message);
-        } else {
-            alert("Login successful!");
+        const response = await fetch("/api/users/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(d),
+        })
+        const result = await response.json()
+        
+        if(result.success){
+            alert(result.message)
         }
-        console.log(data);
     }
     return (
         <form onSubmit={handleSubmit(onSubmit)}>

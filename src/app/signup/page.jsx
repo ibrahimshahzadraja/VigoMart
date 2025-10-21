@@ -23,14 +23,6 @@ export default function Signup() {
         const result = await response.json()
         
         if(result.success){
-            const { data, error } = await supabase.auth.signUp({
-                email: d.email,
-                password: d.password,
-                options: {
-                    emailRedirectTo: `${location.origin}/login`,
-                },
-            });
-            console.log(data, error);
             alert(result.message)
         }
     }

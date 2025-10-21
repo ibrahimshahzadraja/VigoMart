@@ -33,5 +33,13 @@ export async function POST(req){
 
     const user = await supabase.from('users').insert([{username, email, password}]).select().single();
 
-    return new ApiResponse("Signup successfully. Please verify you email", user.data, true, 201);
+    const { data, error } = await supabase.auth.signUp({
+        email: d.email,
+        password: d.password,
+        options: {
+            emailRedirectTo: `${process.env.FRONTEND_URL}/login`,
+        },
+    });
+
+    return new ApiResponse("Signup successfully. Please verify you email", user, true, 201);
 }
