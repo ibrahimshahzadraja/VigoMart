@@ -1,5 +1,4 @@
 import ApiResponse from "@/helpers/ApiResponse";
-import { signUpSchema } from "@/schemas/signupSchema";
 import { supabase } from "@/supabase";
 
 export async function POST(req){
