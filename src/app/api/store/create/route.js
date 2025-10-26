@@ -8,12 +8,6 @@ export async function POST(req) {
     const coverPicture = formData.get("coverPicture");
     const province = formData.get("province");
 
-    const {data: { user }, error} = await supabase.auth.getUser()
-
-    if (error) {
-        return new ApiResponse("Unauthorized", null, false, 401);
-    }
-
     if (!name || !coverPicture?.size || !province) {
         return new ApiResponse("All fields are required", null, false, 400);
     }
