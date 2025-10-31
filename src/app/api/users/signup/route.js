@@ -1,23 +1,47 @@
 import ApiResponse from "../../../../helpers/ApiResponse";
 import { supabase } from "../../../../supabase";
 
-export async function POST(req){
+export async function POST(req) {
+  try {
+    const { username, email, password } = await req.json();
 
-    const {username, email, password} = await req.json();
-
-    const user = await supabase.from('users').insert([{username, email, password}]).select().single();
+    console.log(`username: ${username}, email: ${email}, password: ${password}`);
 
     const { data, error } = await supabase.auth.signUp({
-        email: d.email,
-        password: d.password,
-        options: {
-            emailRedirectTo: `${process.env.FRONTEND_URL}/login`,
-        },
+      email,
+      password,
+      options: {
+        emailRedirectTo: "http://localhost:3000/login",
+      },
     });
 
-    if(error){
-        return new ApiResponse(error.message, null, false, 400);
+    if (error) {
+      console.log(`Signup error: ${JSON.stringify(error)}`);
+      return new ApiResponse(error.message, null, false, 400);
     }
 
-    return new ApiResponse("Signup successfully. Please verify you email", user, true, 201);
+    console.log(`Signup data: ${JSON.stringify(data)}`);
+
+    const { data: insertedUser, error: insertError } = await supabase
+      .from("users")
+      .insert([{ username, email }])
+      .select()
+      .single();
+
+    if (insertError) {
+      console.log(`DB insert error: ${JSON.stringify(insertError)}`);
+      return new ApiResponse(insertError.message, null, false, 400);
+    }
+
+    // 3️⃣ Return success response
+    return new ApiResponse(
+      "Signup successful. Please verify your email.",
+      insertedUser,
+      true,
+      201
+    );
+  } catch (err) {
+    console.error("Unexpected server error:", err);
+    return new ApiResponse("Internal Server Error", null, false, 500);
+  }
 }
