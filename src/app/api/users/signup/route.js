@@ -1,5 +1,5 @@
-import ApiResponse from "@/helpers/ApiResponse";
-import { supabase } from "@/supabase";
+import ApiResponse from "../../../../helpers/ApiResponse";
+import { supabase } from "../../../../supabase";
 
 export async function POST(req){
 

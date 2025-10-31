@@ -1,4 +1,4 @@
-import ApiResponse from "@/helpers/ApiResponse";
+import ApiResponse from "../../../../helpers/ApiResponse";
 import { createServerClient } from "@supabase/ssr";
 
 export async function POST(req){
