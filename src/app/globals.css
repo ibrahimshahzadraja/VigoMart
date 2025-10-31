@@ -1,7 +1,64 @@
 @import "tailwindcss";
 
 @layer base {
+  body {
+    @apply min-h-screen bg-gradient-to-br from-[#020611] via-[#0a0f25] to-[#001F3F] text-white overflow-x-hidden;
+    background-attachment: fixed;
+    font-family: 'Geist', sans-serif;
+  }
+
+  .glass {
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 25px rgba(0, 153, 255, 0.2);
+    border-radius: 18px;
+  }
+
+  .input {
+    @apply bg-transparent border border-gray-600 rounded-lg px-4 py-2 w-full text-sm text-gray-200 placeholder-gray-400 outline-none focus:border-[#00FFFF] focus:ring-1 focus:ring-[#0078FF] transition-all;
+  }
+
   .btn {
-    @apply bg-[#DB4444] px-2 py-1 text-white rounded hover:bg-[#A83232] cursor-pointer;
+    @apply bg-gradient-to-r from-[#0078FF] to-[#00FFFF] px-4 py-2 rounded-xl text-white font-medium shadow-lg hover:shadow-cyan-500/50 hover:scale-[1.02] transition-transform duration-200;
+  }
+
+  .neon-text {
+    background: linear-gradient(to right, #00FFFF, #0078FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #00FFFF;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: float 10s infinite ease-in-out;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 0.5;
+    }
+    50% {
+      transform: translateY(-100vh) scale(0.5);
+      opacity: 0.2;
+    }
+    100% {
+      transform: translateY(0) scale(1);
+      opacity: 0.5;
+    }
   }
 }

@@ -1,92 +1,103 @@
-"use client"
-import React from "react"
-import { useForm } from "react-hook-form"
-import Link from "next/link"
-import { motion } from "framer-motion"
+"use client";
+import { motion } from "framer-motion";
+import { useForm } from "react-hook-form";
+import Link from "next/link";
+import Lottie from "lottie-react";
+import animationData from "../../../public/animations/market.json";
+import VigoMartLogo from "../components/VigoMartLogo";
+
 
 export default function Login() {
-    
-    const {
-        register,
-        handleSubmit,
-        watch,
-        formState: { errors },
-    } = useForm()
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
 
-    const onSubmit = async(d) => {
-        const response = await fetch("/api/users/login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(d),
-        })
-        const result = await response.json()
-          if(result.success){
-            alert(result.message)
-        }
-    }
-    
-    return (
-        <>
-        <motion.div 
-            className="flex h-[87vh] flex-col items-center justify-center"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
+  const onSubmit = async (d) => {
+    const response = await fetch("/api/users/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(d),
+    });
+    const result = await response.json();
+    if (result.success) alert(result.message);
+  };
+
+  return (
+    <div className="flex flex-col md:flex-row items-center justify-center min-h-screen w-full px-4">
+      {/* Left Section - Animation */}
+      <motion.div
+        className="hidden md:flex w-1/2 items-center justify-center"
+        initial={{ x: -100, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ duration: 0.8 }}
+      >
+        <Lottie
+          animationData={animationData}
+          loop={true}
+          className="w-[85%] h-auto drop-shadow-[0_0_20px_rgba(0,255,255,0.3)]"
+        />
+      </motion.div>
+
+      {/* Right Section - Form */}
+      <motion.div
+        className="glass w-full md:w-[380px] p-8 md:p-10 flex flex-col items-center justify-center text-center space-y-6"
+        initial={{ x: 100, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ duration: 0.8 }}
+      >
+
+        <VigoMartLogo />
+
+        <h1 className="text-3xl font-bold neon-text">Welcome Back</h1>
+        <p className="text-gray-400 text-sm">Log in to continue shopping smarter</p>
+
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="flex flex-col gap-5 w-full text-left"
         >
-            <div className="flex gap-10 h-[80vh] justify-center items-center overflow-hidden">
-                <motion.img 
-                    src="/hero/signup.png" 
-                    alt="Signup" 
-                    className="h-full"
-                    initial={{ x: -100, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
-                />
-                <motion.div 
-                    className=""
-                    initial={{ x: 100, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
-                >
-                    <motion.h1 
-                        className="text-2xl font-semibold py-3"
-                        initial={{ y: -20, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ duration: 0.5, delay: 0.4 }}
-                    >
-                        Login to your account
-                    </motion.h1>
-                    <motion.p 
-                        className="text-sm pb-3"
-                        initial={{ y: -20, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ duration: 0.5, delay: 0.5 }}
-                    >
-                        Enter your details below
-                    </motion.p>
-                    <motion.form 
-                        onSubmit={handleSubmit(onSubmit)} 
-                        className="py-8 h-full flex flex-col gap-8 w-[25vw]"
-                        initial={{ y: 30, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ duration: 0.6, delay: 0.6 }}
-                    >
-                        <div>
-                            <input type="text" placeholder="Email" className="border-0 border-b-2 border-gray-200 w-full outline-0" {...register("email", {required: {value: true, message: "This field is required"}})} />
-                            {errors.email && <p className="text-red-500 text-sm">{errors.email.message}</p>}
-                        </div>
-                        <div>
-                            <input type="password" placeholder="Password" className="border-0 border-b-2 border-gray-200 w-full outline-0" {...register("password", {required: {value: true, message: "This field is required"}, minLength: {value: 8, message: "Password should be atleast 8 charaters long"}})} />
-                            {errors.password && <p className="text-red-500 text-sm">{errors.password.message}</p>}
-                        </div>
-                        <button type="submit" className="btn">Log in</button>
-                        <p>Don't have an account? <Link href={"/signup"} className="underline p-1">Sign up</Link></p>
-                    </motion.form>
-                </motion.div>
-            </div>
-        </motion.div>
-        </>
-    )
+          <div>
+            <input
+              type="text"
+              placeholder="Email"
+              {...register("email", { required: "Email is required" })}
+              className="input"
+            />
+            {errors.email && (
+              <p className="text-red-400 text-xs mt-1">{errors.email.message}</p>
+            )}
+          </div>
+
+          <div>
+            <input
+              type="password"
+              placeholder="Password"
+              {...register("password", {
+                required: "Password is required",
+                minLength: { value: 8, message: "At least 8 characters" },
+              })}
+              className="input"
+            />
+            {errors.password && (
+              <p className="text-red-400 text-xs mt-1">
+                {errors.password.message}
+              </p>
+            )}
+          </div>
+
+          <button type="submit" className="btn w-full">
+            Log In
+          </button>
+        </form>
+
+        <p className="text-sm text-gray-400">
+          Don’t have an account?{" "}
+          <Link href="/signup" className="text-[#00FFFF] hover:underline">
+            Sign up
+          </Link>
+        </p>
+      </motion.div>
+    </div>
+  );
 }
