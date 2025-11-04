@@ -1,7 +1,9 @@
 "use client"
-import React, { useState, useEffect } from "react"
+
+import React, { useState } from "react"
 import { useForm } from "react-hook-form"
 import gsap from "gsap"
+import { useGSAP } from "@gsap/react"
 import { SplitText } from "gsap/all"
 import { useSearchParams } from "next/navigation";
 
@@ -49,16 +51,18 @@ export default function Signup() {
         clearErrors("username");
         setIsLogin(!isLogin);
     }
-
-    useEffect(() => {
+    
+    useGSAP(() => {
+        if (typeof window === "undefined") return;
         const authType = searchParams.get("auth_type")
         setIsLogin(authType === "signup" ? true : false)
         gsap.fromTo(".image", {opacity: 0, x: -50}, {opacity: 1, x: 0, duration: 1})
         gsap.fromTo(".form", {opacity: 0, x: 50}, {opacity: 1, x: 0, duration: 1})
         loginAnimation();
-    }, [searchParams])
+    }, [searchParams]);
 
-  useEffect(() => {
+  useGSAP(() => {
+    if (typeof window === "undefined") return;
     const tl = gsap.timeline();
 
     tl.to(".auth-text", {
@@ -81,7 +85,8 @@ export default function Signup() {
     });
   }, [isLogin]);
 
-  useEffect(() => {
+  useGSAP(() => {
+    if (typeof window === "undefined") return;
     const tl = gsap.timeline();
 
     tl.to(".button", {
@@ -104,32 +109,33 @@ export default function Signup() {
     });
   }, [isLogin]);
 
-useEffect(() => {
-  const tl = gsap.timeline();
+    useGSAP(() => {
+    if (typeof window === "undefined") return;
+    const tl = gsap.timeline();
 
-  tl.to(".auth-bottom-text", {
-    duration: 0.4,
-    onComplete: () => {
-      const bottomText = document.querySelector(".auth-bottom-text");
-      const actionText = isLogin ? "Don't have an account?" : "Already have an account?";
-      const linkText = isLogin ? "Sign up" : "Log in";
+    tl.to(".auth-bottom-text", {
+        duration: 0.4,
+        onComplete: () => {
+        const bottomText = document.querySelector(".auth-bottom-text");
+        const actionText = isLogin ? "Don't have an account?" : "Already have an account?";
+        const linkText = isLogin ? "Sign up" : "Log in";
 
-      bottomText.innerHTML = `${actionText}&nbsp;&nbsp;<span class="auth-link text-blue-600 cursor-pointer">${linkText}</span>`;
+        bottomText.innerHTML = `${actionText}&nbsp;&nbsp;<span class="auth-link text-blue-600 cursor-pointer">${linkText}</span>`;
 
-      bottomText.querySelector(".auth-link").addEventListener("click", loginAnimation);
-    },
-  })
-    .call(() => {
-    const split = new SplitText(".auth-bottom-text", { type: "chars" });
-    gsap.from(split.chars, {
-        opacity: 0,
-        y: 20,
-        duration: 1,    
-        ease: "power3.out",
-        stagger: 0.03,
-    });
-    });
-}, [isLogin]);
+        bottomText.querySelector(".auth-link").addEventListener("click", loginAnimation);
+        },
+    })
+        .call(() => {
+        const split = new SplitText(".auth-bottom-text", { type: "chars" });
+        gsap.from(split.chars, {
+            opacity: 0,
+            y: 20,
+            duration: 1,    
+            ease: "power3.out",
+            stagger: 0.03,
+        });
+        });
+    }, [isLogin]);
 
     return (
         <>
