@@ -11,41 +11,41 @@ export const categories = [
     {
         category: "Electronic Devices",
         icon: RiComputerLine,
-        link: "/category/electronic-devices"
+        link: "/"
     },
     {
         category: "Fashion",
         icon: IoShirtOutline,
-        link: "/category/fashion"
+        link: "/"
     },
     {
         category: "Electronic Accessories",
         icon: MdOutlineHeadphones,
-        link: "/category/electronic-accessories"
+        link: "/"
     },
     {
         category: "Sports & Outdoors",
         icon: CiBasketball,
-        link: "/category/sports-outdoors"
+        link: "/"
     },
     {
         category: "Automobiles",
         icon: IoCarSportOutline,
-        link: "/category/automobiles"
+        link: "/"
     },
     {
         category: "Health & Beauty",
         icon: MdOutlineHealthAndSafety,
-        link: "/category/health-beauty"
+        link: "/"
     },
     {
         category: "Groceries & Pets",
         icon: LuMicrowave,
-        link: "/category/groceries-pets"
+        link: "/"
     },
     {
         category: "Home Accessories",
         icon: BsBasket,
-        link: "/category/home-accessories"
+        link: "/"
     },
 ]

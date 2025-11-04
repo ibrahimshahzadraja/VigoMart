@@ -18,14 +18,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <main>
-            <Suspense>
-                {children}
-            </Suspense>
-        </main>
-      </body>
-    </html>
+      <Suspense>
+          {children}
+      </Suspense>
   );
 }

@@ -28,7 +28,7 @@ export async function middleware(req) {
   } = await supabase.auth.getUser();
 
   if (error || !user) {
-    return NextResponse.redirect(new URL("/login", req.url));
+    return NextResponse.redirect(new URL("/auth?auth_type=login", req.url));
   }
 
   res.headers.set("x-user-email", user.email);
@@ -38,8 +38,7 @@ export async function middleware(req) {
 
 export const config = {
     matcher: [
-        "/store/:path*",
-        "/api/product/:path*",
-        "/api/store/:path*"
+      "/api/product/add",
+      "/api/store/create",
     ]
 };

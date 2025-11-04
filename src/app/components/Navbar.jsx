@@ -20,8 +20,8 @@ const Navbar = () => {
                 <h1 className='text-xl font-bold'>VigoMart</h1>
                 <div className='gap-5 lg:gap-10 md:flex hidden'>
                     <Link href={"/"} className='cursor-pointer'>Home</Link>
-                    <Link href={"/contact"} className='cursor-pointer'>Contact</Link>
-                    <Link href={"/about"} className='cursor-pointer'>About</Link>
+                    <Link href={"/"} className='cursor-pointer'>Contact</Link>
+                    <Link href={"/"} className='cursor-pointer'>About</Link>
                     <Link href={"/auth?auth_type=signup"} className='underline cursor-pointer'>Sign Up</Link>
                 </div>
                 <div className='flex justify-center items-center gap-3'>
@@ -40,9 +40,9 @@ const Navbar = () => {
                 }`}
                 >
                 <Link href={"/"} className='flex justify-start items-center gap-2'><FaHome />Home</Link>
-                <Link href={"/contact"} className='flex justify-start items-center gap-2'><FaPhoneAlt />Contact</Link>
-                <Link href={"/about"} className='flex justify-start items-center gap-2'><FaCircleInfo />About</Link>
-                <Link href={"/signup?auth_type=signup"} className='cursor-pointer flex justify-start items-center gap-2'><FaUser />Sign Up</Link>
+                <Link href={"/"} className='flex justify-start items-center gap-2'><FaPhoneAlt />Contact</Link>
+                <Link href={"/"} className='flex justify-start items-center gap-2'><FaCircleInfo />About</Link>
+                <Link href={"/auth?auth_type=signup"} className='cursor-pointer flex justify-start items-center gap-2'><FaUser />Sign Up</Link>
             </div>
         </>
     )
