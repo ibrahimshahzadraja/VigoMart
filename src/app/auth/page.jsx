@@ -1,14 +1,14 @@
 "use client"
 import React, { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
-import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import { SplitText } from "gsap/all"
 import { useSearchParams } from "next/navigation";
 
 export default function Signup() {
 
-    const [isLogin, setIsLogin] = useState(useSearchParams().get("auth_type") === "signup" ? true : false);
+    const searchParams = useSearchParams();
+    const [isLogin, setIsLogin] = useState(true);
 
     const {
         register,
@@ -50,11 +50,13 @@ export default function Signup() {
         setIsLogin(!isLogin);
     }
 
-    useGSAP(() => {
+    useEffect(() => {
+        const authType = searchParams.get("auth_type")
+        setIsLogin(authType === "signup" ? true : false)
         gsap.fromTo(".image", {opacity: 0, x: -50}, {opacity: 1, x: 0, duration: 1})
         gsap.fromTo(".form", {opacity: 0, x: 50}, {opacity: 1, x: 0, duration: 1})
         loginAnimation();
-    }, []);
+    }, [searchParams])
 
   useEffect(() => {
     const tl = gsap.timeline();
