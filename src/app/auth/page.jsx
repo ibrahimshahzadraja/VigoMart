@@ -1,6 +1,8 @@
-"use client"
+"use client";
+export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
 
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
@@ -51,11 +53,11 @@ export default function Signup() {
         clearErrors("username");
         setIsLogin(!isLogin);
     }
-    
+
     useGSAP(() => {
         if (typeof window === "undefined") return;
-        const authType = searchParams.get("auth_type")
-        setIsLogin(authType === "signup" ? true : false)
+        const authType = searchParams.get("auth_type");
+        setIsLogin(authType === "signup" ? true : false);
         gsap.fromTo(".image", {opacity: 0, x: -50}, {opacity: 1, x: 0, duration: 1})
         gsap.fromTo(".form", {opacity: 0, x: 50}, {opacity: 1, x: 0, duration: 1})
         loginAnimation();
