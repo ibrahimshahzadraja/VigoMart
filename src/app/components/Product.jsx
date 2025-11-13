@@ -5,7 +5,7 @@ import { FaRegHeart } from "react-icons/fa";
 const Product = ({image, title, price, sold, stars, reviewCount}) => {
   return (
     <>
-        <div className="sm:w-[200px] w-[150px] relative rounded-md overflow-hidden cursor-pointer">
+        <div className="sm:w-[200px] w-[135px] relative rounded-md overflow-hidden cursor-pointer">
             <img src={image} alt="" className="w-full sm:h-[150px] h-[120px] object-center" />
             <div className='bg-white rounded-full w-7 h-7 absolute top-1 right-1 flex justify-center items-center'>
                 <FaRegHeart className="text-black  p-1 w-6 h-6 font-bold cursor-pointer" />
