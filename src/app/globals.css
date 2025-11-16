@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+body{
+    background-color: oklch(96.7% 0.003 264.542);
+}
+
 @theme{
     --color-secondary: #DB4444;
+    --breakpoint-xs: 30rem;
 }

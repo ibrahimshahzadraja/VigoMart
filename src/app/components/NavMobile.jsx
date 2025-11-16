@@ -13,7 +13,7 @@ const NavMobile = () => {
     const getColor = (name) => active === name ? 'text-secondary font-bold' : 'text-gray-500';
 
     return (
-        <div className='fixed bottom-0 w-full h-[50px] bg-slate-100 rounded-t-lg'>
+        <div className='fixed bottom-0 w-full h-[50px] bg-slate-100 rounded-t-lg sm:hidden block'>
             <div className='flex justify-around items-center h-full'>
                 <Link href={"/"} className='flex-1 flex flex-col justify-center items-center' onClick={() => setActive('home')}>
                     <FaHome className={`w-5 h-5 cursor-pointer ${getColor('home')}`} />

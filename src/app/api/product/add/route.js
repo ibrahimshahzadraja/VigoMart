@@ -14,10 +14,19 @@ export async function POST(req) {
 
     const userEmail = req.headers.get("x-user-email");
 
-    const user = await supabase.from("users").select().eq("email", userEmail).single()
+    const user = await supabase.from("users").select().eq("email", userEmail).single();
+    const store = await supabase.from("store").select().eq("id", storeId).single();
 
     if(user.error){
         return new ApiResponse("User not found", null, false, 404);
+    }
+
+    if(store.error){
+        return new ApiResponse("Store not found", null, false, 404);
+    }
+
+    if(store.data.createdBy !== user.data.id){
+        return new ApiResponse("You don't own this store", null, false, 400);
     }
 
     if (!title || !description || !category || !price || !quantity || !storeId) {

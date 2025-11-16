@@ -28,10 +28,14 @@ export default function Signup() {
             },
             body: JSON.stringify(d),
         })
-        const result = await response.json()
+        const result = await response.json();
+
+        if(result.success && isLogin){
+            localStorage.setItem('user', JSON.stringify(result.data));
+        }
         
         if(result.success){
-            alert(result.message)
+            window.location.href = "/";
         }
     }
 

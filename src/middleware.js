@@ -40,5 +40,7 @@ export const config = {
     matcher: [
       "/api/product/add",
       "/api/store/create",
+      "/api/store/getById",
+      "/api/users/getUser",
     ]
 };

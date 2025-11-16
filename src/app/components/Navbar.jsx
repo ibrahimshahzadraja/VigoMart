@@ -1,11 +1,31 @@
 "use client"
-import React from 'react'
+import React, {useEffect} from 'react'
 import Link from 'next/link'
 import { FiSearch } from "react-icons/fi";
 import { FaRegHeart } from "react-icons/fa";
 import { IoCartOutline } from "react-icons/io5";
 
 const Navbar = () => {
+
+    const [isLoggedIn, setIsLoggedIn] = React.useState(false);
+
+    useEffect(() => {
+        async function getUser(){
+            const res = await fetch('/api/users/getUser', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+            })
+            const data = await res.json();
+            if(data.success){
+                localStorage.setItem('user', JSON.stringify(data.data));
+                setIsLoggedIn(true);
+            }
+        }
+        localStorage.getItem('user') ? setIsLoggedIn(true) : setIsLoggedIn(false);
+        getUser();
+    }, [])
 
     return (
         <>
@@ -15,7 +35,7 @@ const Navbar = () => {
                     <Link href={"/"} className='cursor-pointer'>Home</Link>
                     <Link href={"/"} className='cursor-pointer'>Contact</Link>
                     <Link href={"/"} className='cursor-pointer'>About</Link>
-                    <Link href={"/auth?auth_type=signup"} className='underline cursor-pointer'>Sign Up</Link>
+                    <Link href={ isLoggedIn ? "/store/create" : "/auth?auth_type=signup"} className='cursor-pointer'>{isLoggedIn ? "Sell Products" : "Sign Up"}</Link>
                 </div>
                 <div className='flex justify-center items-center gap-3'>
                     <div className='relative'>

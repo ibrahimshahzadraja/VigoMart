@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import NavMobile from "./components/NavMobile";
+import { ToastContainer } from 'react-toastify';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,12 +24,13 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Navbar />
-        <main className="sm:pb-0 pb-[50px]">
+        <main>
           {children}
         </main>
-        <footer className="sm:hidden block">
+        <footer className="sm:pb-0 pb-[50px]">
           <NavMobile />
         </footer>
+        <ToastContainer />
       </body>
     </html>
   );
