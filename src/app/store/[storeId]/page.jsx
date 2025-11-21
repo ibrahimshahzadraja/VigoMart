@@ -13,7 +13,7 @@ const Product = ({product}) => {
             <img src={product.images[0]} className='w-18 h-18 rounded-lg' alt="Product Picture" />
             <div className='flex flex-col gap-1'>
                 <h3 className='font-medium'>{product.title}</h3>
-                <p className='text-gray-600'>{product.description}</p>
+                <p className='text-gray-600 truncate w-60'>{product.description}</p>
             </div>
         </div>
     )
@@ -36,31 +36,16 @@ const page = () => {
             body: JSON.stringify({ storeId }),
         })
         const result = await response.json();
-        console.log(result.data)
         if(result.success){
-            setStoreData(result.data);
+            setStoreData(result.data.store);
+            setProductData(result.data.products);
         } else{
             toast.error(result.message);
         }
     }
 
-    async function getProductData() {
-        const response = await fetch("/api/product/getById", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ storeId }),
-        })
-        const result = await response.json();
-        if(result.success){
-            setProductData(result.data);
-        }
-    }
-
     useEffect(() => {
         getStoreData();
-        getProductData();
     }, [])
 
     return (

@@ -79,7 +79,7 @@ const ImageUploader = () => {
                     </div>
                     <div className="flex flex-col gap-1">
                         <label className="font-medium">Product Description <span className="text-red-500 font-bold">*</span></label>
-                        <textarea type="text" placeholder="Describe your product in detail..." className="bg-gray-100 px-3 py-1 rounded-md resize-none" rows={2} {...register("description", {required: { value: true, message: "This field is required" }, minLength: { value: 20, message: "Description must be at least 20 characters" }, maxLength: {value: 500, message: "Description cannot be more than 500 characters"}})} />
+                        <textarea type="text" placeholder="Describe your product in detail..." className="bg-gray-100 px-3 py-1 rounded-md resize-none" rows={2} {...register("description", {required: { value: true, message: "This field is required" }, minLength: { value: 20, message: "Description must be at least 20 characters" }, maxLength: {value: 2000, message: "Description cannot be more than 2000 characters"}})} />
                         <p className="text-gray-600">0 / 500 characters</p>
                         {errors.description && <p className="text-red-500">{errors.description.message}</p>}
                     </div>

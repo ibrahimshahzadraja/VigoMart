@@ -28,7 +28,7 @@ function Products() {
         <div>
             <div className="grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8">
                 {products.slice(0, 8).map((item, index) => (
-                    <Product key={index} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} />
+                    <Product key={index} id={item.id} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} />
                 ))}
             </div>
         </div>

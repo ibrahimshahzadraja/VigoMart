@@ -6,15 +6,28 @@ export async function POST(req) {
 
     const userEmail = req.headers.get("x-user-email");
 
-    const user = await supabase.from("users").select().eq("email", userEmail).single();
-    const store = await supabase.from('store').select('*').eq('id', storeId).single();
+    const user = await supabase.from("users").select('*').eq("email", userEmail).maybeSingle();
+    const store = await supabase.from('store').select('*').eq('id', storeId).maybeSingle();
+    const products = await supabase.from('product').select('*').eq("storeId", storeId);
 
     if(store.error){
         return new ApiResponse(store.error.message, null, false, 500);
     }
 
+    if(!store.data){
+        return new ApiResponse("Store not found", null, false, 404);
+    }
+
     if(user.error){
         return new ApiResponse(user.error.message, null, false, 500);
+    }
+
+    if(!user.data){
+        return new ApiResponse("User not found", null, false, 404);
+    }
+
+    if(products.error){
+        return new ApiResponse(products.error.message, null, false, 500);
     }
     
     if(store.data.createdBy != user.data.id){
@@ -22,5 +35,5 @@ export async function POST(req) {
     }
 
 
-    return new ApiResponse("Store details fetched successfully", store.data, true, 200);
+    return new ApiResponse("Store details fetched successfully", {store: store.data, products: products.data}, true, 200);
 }

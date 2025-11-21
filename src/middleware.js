@@ -42,5 +42,6 @@ export const config = {
       "/api/store/create",
       "/api/store/getById",
       "/api/users/getUser",
+      "/store/create",
     ]
 };

@@ -83,9 +83,9 @@ export default function Home() {
 					<span className="text-secondary font-semibold">Today</span>
 				</div>
 				<h2 className="sm:text-xl text-md font-semibold">Flash Sales</h2>
-				<div className="grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8">
+				<div className="grid xl:grid-cols-6 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8">
 					{products.slice(0, 8).map((item, index) => (
-						<Product key={index} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} />
+						<Product key={index} id={item.id} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} />
 					))}
 				</div>
 				<div className="flex justify-center mt-8">
@@ -99,8 +99,8 @@ export default function Home() {
 				<div className="flex justify-between">
 					<h2 className="sm:text-xl text-md font-semibold">Browse By Category</h2>
 					<div className="flex items-center gap-4">
-          				<FaArrowLeft className="bg-[#F5F5F5] rounded-full w-6 h-6 p-1 cursor-pointer" onMouseDown={() => startScroll("left")} onMouseUp={stopScroll} onMouseLeave={stopScroll}/>
-          				<FaArrowRight className="bg-[#F5F5F5] rounded-full w-6 h-6 p-1 cursor-pointer" onMouseDown={() => startScroll("right")} onMouseUp={stopScroll} onMouseLeave={stopScroll}/>
+          				<FaArrowLeft className="bg-[#F5F5F5] rounded-full w-6 h-6 p-1 cursor-pointer" onMouseDown={() => startScroll("left")} onMouseUp={stopScroll} onMouseLeave={stopScroll} onTouchStart={() => startScroll("left")} onTouchEnd={stopScroll} />
+          				<FaArrowRight className="bg-[#F5F5F5] rounded-full w-6 h-6 p-1 cursor-pointer" onMouseDown={() => startScroll("right")} onMouseUp={stopScroll} onMouseLeave={stopScroll} onTouchStart={() => startScroll("right")} onTouchEnd={stopScroll}/>
 					</div>
 				</div>
 				<div className="overflow-hidden" ref={containerRef}>
@@ -124,9 +124,9 @@ export default function Home() {
 					<h2 className="sm:text-xl text-md font-semibold">Best Selling Products</h2>
 					<button className="bg-secondary sm:px-4 sm:py-2 px-2 py-1 rounded-sm text-white cursor-pointer" onClick={() => router.push("/products")}>View All</button>
 				</div>
-				<div className="grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8 mb-16">
+				<div className="grid xl:grid-cols-6 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8 mb-16">
 					{products.slice(0, 4).map((item, index) => (
-						<Product key={index} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} />
+						<Product key={index} id={item.id} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} />
 					))}
 				</div>
 				<img src="/Frame 600.png" alt="" className="rounded-md w-[95%] mx-auto" />
@@ -135,9 +135,9 @@ export default function Home() {
 					<span className="text-secondary font-semibold">Our Products</span>
 				</div>
 				<h2 className="sm:text-xl text-md font-semibold">Explore Our Products</h2>
-				<div className="grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8">
+				<div className="grid xl:grid-cols-6 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8">
 					{products.slice(0, 8).map((item, index) => (
-						<Product key={index} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} />
+						<Product key={index} id={item.id} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} />
 					))}
 				</div>
 				<div className="flex justify-center mt-8">
