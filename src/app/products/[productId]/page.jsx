@@ -10,6 +10,7 @@ import { FiArrowLeft } from "react-icons/fi";
 import { BsArrowRepeat } from "react-icons/bs";
 import Product from '@/app/components/Product';
 import Footer from '@/app/components/Footer';
+import { IoCartOutline } from "react-icons/io5";
 
 const page = () => {
 
@@ -93,7 +94,7 @@ const page = () => {
                             <span className="w-16 text-center text-lg border-x border-gray-400 flex items-center justify-center sm:py-[6px] py-0 bg-gray-100">{quantity}</span>
                             <button className="sm:px-3 px-1 sm:py-[6px] py-0 bg-gray-100 hover:bg-secondary hover:text-white transition-all cursor-pointer flex items-center justify-center" onClick={() => updateQuantity("increment")}><GoPlus className="w-5 h-5" /></button>
                         </div>
-                        <button className='bg-secondary sm:px-8 px-3 sm:py-2 py-[2px] rounded-md text-white cursor-pointer'>Buy Now</button>
+                        <button className='bg-secondary sm:px-8 px-3 sm:py-2 py-[2px] rounded-md text-white cursor-pointer flex items-center gap-1'><IoCartOutline />Add to Cart</button>
                         <button className='sm:p-[10px] p-1 border border-gray-300 rounded-md cursor-pointer hover:bg-secondary hover:text-white transition-all'><FaRegHeart className='sm:w-5 w-4 sm:h-5 h-4' /></button>
                     </div>
                     <div className='flex items-center gap-3'>
