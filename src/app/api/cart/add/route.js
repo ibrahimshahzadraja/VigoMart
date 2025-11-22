@@ -1,0 +1,37 @@
+import ApiResponse from "@/helpers/ApiResponse";
+import { supabase } from "@/supabase";
+
+export async function POST(req){
+    const { product_id, quantity } = await req.json();
+
+    const product = await supabase.from('product').select('*').eq('id', product_id).single();
+
+    if(product.error || !product.data){
+        return new ApiResponse('Product not found', null, false, 404);
+    }
+
+    const store = await supabase.from('store').select('*').eq('id', product.data.storeId).single();
+
+    if(store.error || !store.data){
+        return new ApiResponse('Store not found', null, false, 404);
+    }
+
+    const cartItemExists = await supabase.from('cart').select('*').eq('productId', product_id).single();
+
+    if(cartItemExists.data){
+        const updatedQuantity = cartItemExists.data.quantity + quantity;
+        const updatedCartItem = await supabase.from('cart').update({ quantity: updatedQuantity }).eq('productId', product_id).select('*').single();
+        if(updatedCartItem.error || !updatedCartItem.data){
+            return new ApiResponse("Failed to update cart item", null, false, 500);
+        }
+        return new ApiResponse('Item added to cart', updatedCartItem.data, true, 200);
+    }
+
+    const cartItem = await supabase.from('cart').insert({productId: product_id, quantity, storeName: store.data.name}).select('*').single();
+
+    if(cartItem.error || !cartItem.data){
+        return new ApiResponse("Failed to add item to cart", null, false, 500);
+    }
+
+    return new ApiResponse('Item added to cart', cartItem.data, true, 201);
+}

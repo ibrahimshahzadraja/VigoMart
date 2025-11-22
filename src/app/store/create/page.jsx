@@ -62,12 +62,12 @@ const page = () => {
                         <div className='flex justify-between sm:flex-row flex-col gap-10'>
                             <div className='flex flex-col gap-1'>
                                 <label className='text-gray-700'>Store Name</label>
-                                <input type="text" placeholder='Enter store name' className='bg-gray-100 py-1 px-2 outline-none sm:w-[220px] w-full text-gray-500 placeholder:text-gray-500' {...register("name", {required: {value: true, message: "Store name is required"}, minLength: {value: 4, message: "Store name should be atleast 4 characters long"}})} />
+                                <input type="text" placeholder='Enter store name' className='bg-gray-200 py-1 px-2 outline-none sm:w-[220px] w-full rounded-sm text-gray-600 placeholder:text-gray-500' {...register("name", {required: {value: true, message: "Store name is required"}, minLength: {value: 4, message: "Store name should be atleast 4 characters long"}})} />
                                 {errors.name && <p className='text-red-500'>{errors.name.message}</p>}
                             </div>
                             <div className='flex flex-col gap-1'>
                                 <label className='text-gray-700'>Province</label>
-                                <select className='outline-none bg-gray-100 py-1 px-2 text-gray-500 sm:w-[220px] w-full' {...register("province", {required: {value: true, message: "Province is required"}})}>
+                                <select className='outline-none bg-gray-200 rounded-sm py-1 px-2 text-gray-600 sm:w-[220px] w-full' {...register("province", {required: {value: true, message: "Province is required"}})}>
                                     <option value="">Select Province</option>
                                     <option value="Punjab">Punjab</option>
                                     <option value="Sindh">Sindh</option>
@@ -84,10 +84,10 @@ const page = () => {
                             <div className='text-slate-400 flex flex-col items-center w-full'>
                                 <div className="flex items-center justify-center w-full">
                                     <label htmlFor="dropzone-file" 
-                                        className="flex flex-col items-center justify-center w-28 h-28 border-2 border-gray-200 hover:border-secondary rounded-full cursor-pointer bg-gradient-to-r from-gray-200 to-gray-100 transition-all duration-300 overflow-hidden group relative">
+                                        className="flex flex-col items-center justify-center w-28 h-28 border-2 border-gray-200 hover:border-secondary rounded-full cursor-pointer bg-gradient-to-r from-gray-300 to-gray-200 transition-all duration-300 overflow-hidden group relative">
                                         <div className='w-full h-full relative' style={{backgroundImage: `url(${imageUrl})`, backgroundSize: 'cover', backgroundPosition: 'center'}}>
                                             {!imageUrl && (
-                                                <div className='absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-r from-gray-200 to-gray-100 group-hover:bg-opacity-90 transition-all duration-300'>
+                                                <div className='absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-r from-gray-300 to-[#e3e3e3] group-hover:bg-opacity-90 transition-all duration-300'>
                                                     <svg className="w-8 h-8 mb-2 text-[#A4A4A4] group-hover:text-secondary" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
                                                         <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"/>
                                                     </svg>
