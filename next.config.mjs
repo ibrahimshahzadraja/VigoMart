@@ -5,6 +5,7 @@ const nextConfig = {
       bodySizeLimit: '10mb',
     },
   },
+  reactStrictMode: false,
 };
 
 export default nextConfig;

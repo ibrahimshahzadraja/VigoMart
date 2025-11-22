@@ -4,6 +4,14 @@ import { supabase } from "@/supabase";
 export async function POST(req){
     const { product_id, quantity } = await req.json();
 
+    const userEmail = req.headers.get("x-user-email");
+
+    const user = await supabase.from("users").select().eq("email", userEmail).single();
+
+    if(user.error){
+        return new ApiResponse("User not found", null, false, 404);
+    }
+
     const product = await supabase.from('product').select('*').eq('id', product_id).single();
 
     if(product.error || !product.data){
@@ -27,7 +35,7 @@ export async function POST(req){
         return new ApiResponse('Item added to cart', updatedCartItem.data, true, 200);
     }
 
-    const cartItem = await supabase.from('cart').insert({productId: product_id, quantity, storeName: store.data.name}).select('*').single();
+    const cartItem = await supabase.from('cart').insert({productId: product_id, quantity, storeId: store.data.id, userId: user.data.id}).select('*').single();
 
     if(cartItem.error || !cartItem.data){
         return new ApiResponse("Failed to add item to cart", null, false, 500);

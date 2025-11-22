@@ -53,7 +53,7 @@ const Navbar = () => {
                         <FiSearch className='absolute right-3 top-1/2 -translate-y-1/2' />
                     </div>
                     <FaRegHeart className='h-4 cursor-pointer sm:block hidden' />
-                    <IoCartOutline className='w-6 h-6 cursor-pointer sm:block hidden' />
+                    <IoCartOutline className='w-6 h-6 cursor-pointer sm:block hidden' onClick={() => router.push("/cart")} />
                 </div>
             </nav>
         </>

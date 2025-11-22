@@ -42,6 +42,8 @@ export const config = {
       "/api/store/create",
       "/api/store/getById",
       "/api/users/getUser",
+      "/api/cart/add",
+      "/api/cart/get",
       "/store/create",
     ]
 };
