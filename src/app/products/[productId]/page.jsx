@@ -7,6 +7,9 @@ import { GoPlus } from "react-icons/go";
 import { LuMinus } from "react-icons/lu";
 import { FaRegHeart } from "react-icons/fa";
 import { FiArrowLeft } from "react-icons/fi";
+import { BsArrowRepeat } from "react-icons/bs";
+import Product from '@/app/components/Product';
+import Footer from '@/app/components/Footer';
 
 const page = () => {
 
@@ -15,8 +18,9 @@ const page = () => {
 
     const [productDetails, setProductDetails] = useState({});
     const [quantity, setQuantity] = useState(1);
+    const [products, setProducts] = useState([]);
 
-    async function getProductDetails() {
+    async function getProductDetails(){
         const res = await fetch("/api/product/getById", {
             method: 'POST',
             headers: {
@@ -26,7 +30,8 @@ const page = () => {
         });
         const data = await res.json();
         if(data.success){
-            setProductDetails(data.data[0]);
+            setProductDetails(data.data.productDetails);
+            setProducts(data.data.similarProducts);
         } else{
             toast.error(data.message);
         }
@@ -47,21 +52,21 @@ const page = () => {
 
     return (
         <>
-            <div className='flex items-center gap-2 text-lg font-medium px-6 py-3 cursor-pointer' onClick={() => router.push("/products")}><FiArrowLeft />Back</div>
-            <div className='flex gap-8 items-center justify-center py-6'>
-                <div className={`grid grid-rows-${productDetails ? productDetails.images?.length - 1 : 4} gap-4 p-4`}>
-                    {productDetails?.images?.map((image, index) => (
-                        index == 0 ? null : (
-                        <div key={index} className='w-40 h-40'>
-                            <img src={image} alt={`Product Image ${index + 1}`} className="w-full h-full object-cover rounded-lg" />
-                        </div>
-                    )))}
+            <div className='flex items-center gap-2 text-lg font-medium px-8 py-3 cursor-pointer w-fit' onClick={() => router.push("/products")}><FiArrowLeft />Back</div>
+            <div className='flex items-start mt-6 sm:flex-row flex-col gap-10 sm:px-8 px-2'>
+                <div className=''>
+                    <div>
+                        <img src={productDetails?.images?.[0]} className='sm:max-w-[400px] w-[90vw] object-contain' alt="" />
+                    </div>
+                    <div className="grid grid-cols-4 gap-4 mt-4 max-w-[400px]">
+                        {productDetails?.images?.map((image, index) => (
+                            index == 0 ? null : (
+                            <img src={image} key={index} alt={`Product Image ${index + 1}`} className="object-cover rounded-lg" />
+                        )))}
+                    </div>
                 </div>
-                <div className='w-[30vw] h-full'>
-                    <img src={productDetails?.images?.[0]} className='w-full h-full' alt="" />
-                </div>
-                <div className='flex flex-col gap-1'>
-                    <h2 className='font-medium text-lg truncate'>{productDetails.title}</h2>
+                <div className='flex flex-col gap-1 w-fit'>
+                    <h2 className='font-medium sm:text-lg text-base truncate'>{productDetails.title}</h2>
                     <div className='flex items-center gap-2'>
                         {<div className="flex">
                             {[...Array(5)].map((_, i) => (
@@ -81,19 +86,33 @@ const page = () => {
                         {productDetails.quantity <= 0 && <span className='text-red-500'>Out of Stock</span>}
                     </div>
                     <span className="text-secondary font-medium"><span className="text-sm">Rs.</span>{productDetails.price}</span>
-                    <p className='w-[40vw] h-[30vh] overflow-auto mt-4'>{productDetails.description}</p>
-                    <div className='mt-8 bg-gray-300 h-[2px] w-full'></div>
+                    <p className='sm:w-[40vw] w-full sm:max-h-[30vh] overflow-auto mt-4 sm:text-base text-sm'>{productDetails.description}</p>
                     <div className='flex items-center gap-4 my-6 w-full'>
                         <div className="flex items-stretch border border-gray-400 rounded overflow-hidden w-max">
-                            <button className="px-3 py-[6px] bg-gray-100 hover:bg-secondary hover:text-white transition-all cursor-pointer flex items-center justify-center" onClick={() => updateQuantity("decrement")}><LuMinus className="w-5 h-5" /></button>
-                            <span className="w-16 text-center text-lg border-x border-gray-400 flex items-center justify-center py-[6px] bg-gray-100">{quantity}</span>
-                            <button className="px-3 py-[6px] bg-gray-100 hover:bg-secondary hover:text-white transition-all cursor-pointer flex items-center justify-center" onClick={() => updateQuantity("increment")}><GoPlus className="w-5 h-5" /></button>
+                            <button className="sm:px-3 px-1 sm:py-[6px] py-0 bg-gray-100 hover:bg-secondary hover:text-white transition-all cursor-pointer flex items-center justify-center" onClick={() => updateQuantity("decrement")}><LuMinus className="w-5 h-5" /></button>
+                            <span className="w-16 text-center text-lg border-x border-gray-400 flex items-center justify-center sm:py-[6px] py-0 bg-gray-100">{quantity}</span>
+                            <button className="sm:px-3 px-1 sm:py-[6px] py-0 bg-gray-100 hover:bg-secondary hover:text-white transition-all cursor-pointer flex items-center justify-center" onClick={() => updateQuantity("increment")}><GoPlus className="w-5 h-5" /></button>
                         </div>
-                        <button className='bg-secondary px-8 py-2 rounded-md text-white cursor-pointer'>Buy Now</button>
-                        <button className='p-[10px] border border-gray-300 rounded-md cursor-pointer hover:bg-secondary hover:text-white transition-all'><FaRegHeart className='w-5 h-5' /></button>
+                        <button className='bg-secondary sm:px-8 px-3 sm:py-2 py-[2px] rounded-md text-white cursor-pointer'>Buy Now</button>
+                        <button className='sm:p-[10px] p-1 border border-gray-300 rounded-md cursor-pointer hover:bg-secondary hover:text-white transition-all'><FaRegHeart className='sm:w-5 w-4 sm:h-5 h-4' /></button>
+                    </div>
+                    <div className='flex items-center gap-3'>
+                        <BsArrowRepeat className='w-8 h-8' />
+                        <h2>Free 14 Days Easy Return</h2>
                     </div>
                 </div>
             </div>
+            <div className="flex items-center gap-2 mt-14 mb-7 px-8">
+                <div className="w-[13px] h-[25px] bg-secondary rounded-sm"></div>
+                <span className="text-secondary font-semibold">Related Items</span>
+            </div>
+            <div className="grid xl:grid-cols-6 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8 mb-16">
+                {products.slice(0, 4).map((item, index) => {
+                    const p = item.product_row
+                    return (<Product key={index} id={p.id} image={p.images[0]} title={p.title} price={p.price} sold={p.sold} stars={p.stars} reviewCount={p.reviewCount} />)
+                })}
+            </div>
+            <Footer />
         </>
     )
 }

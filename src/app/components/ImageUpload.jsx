@@ -6,14 +6,14 @@ function ImageUpload({images, setImages}) {
 
     const handleFiles = (event) => {
         const files = Array.from(event.target.files);
-        const newImages = [...images, ...files].slice(0, 7);
+        const newImages = [...images, ...files].slice(0, 5);
         setImages(newImages);
     };
 
     const handleDrop = (event) => {
         event.preventDefault();
         const files = Array.from(event.dataTransfer.files);
-        const newImages = [...images, ...files].slice(0, 7);
+        const newImages = [...images, ...files].slice(0, 5);
         setImages(newImages);
     };
 
@@ -48,8 +48,8 @@ function ImageUpload({images, setImages}) {
         </div>
       )}
 
-      {images.length >= 7 && (
-        <p className="text-red-500 mt-2">You can upload a maximum of 7 images.</p>
+      {images.length > 5 && (
+        <p className="text-red-500 mt-2">You can upload a maximum of 5 images.</p>
       )}
 
       {images.length <= 0 && (

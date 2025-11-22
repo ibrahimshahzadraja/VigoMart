@@ -4,10 +4,20 @@ import Link from 'next/link'
 import { FiSearch } from "react-icons/fi";
 import { FaRegHeart } from "react-icons/fa";
 import { IoCartOutline } from "react-icons/io5";
+import { useRouter } from 'next/navigation';
 
 const Navbar = () => {
 
     const [isLoggedIn, setIsLoggedIn] = React.useState(false);
+    const [search, setSearch] = React.useState("");
+
+    const router = useRouter();
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      router.push(`/products?q=${encodeURIComponent(search)}`);
+    }
+  };
 
     useEffect(() => {
         async function getUser(){
@@ -39,7 +49,7 @@ const Navbar = () => {
                 </div>
                 <div className='flex justify-center items-center gap-3'>
                     <div className='relative'>
-                        <input type="text" placeholder='Search products' className='bg-gray-100 sm:w-[243px] w-[45vw] max-w-[243px] py-1 pl-3 pr-9 rounded-sm outline-none md:text-base sm:text-sm text-xs' />
+                        <input type="text" placeholder='Search products' value={search} onChange={(e) => setSearch(e.target.value)} onKeyDown={handleKeyDown} className='bg-gray-100 sm:w-[243px] w-[45vw] max-w-[243px] py-1 pl-3 pr-9 rounded-sm outline-none md:text-base sm:text-sm text-xs' />
                         <FiSearch className='absolute right-3 top-1/2 -translate-y-1/2' />
                     </div>
                     <FaRegHeart className='h-4 cursor-pointer sm:block hidden' />

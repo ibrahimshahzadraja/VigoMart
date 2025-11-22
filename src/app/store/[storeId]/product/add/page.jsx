@@ -33,9 +33,8 @@ const ImageUploader = () => {
     ];
 
     const onSubmit = async (d) => {
-        console.log(d)
         const formData = new FormData();
-        if(images.length <= 0) return;
+        if(images.length <= 0 || images.length > 5) return;
         images.forEach((file) => formData.append("images", file));
         formData.append("title", d.title);
         formData.append("description", d.description);

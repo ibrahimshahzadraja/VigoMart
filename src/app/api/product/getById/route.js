@@ -4,15 +4,20 @@ import ApiResponse from "@/helpers/ApiResponse";
 export async function POST(req) {
     const {productId} = await req.json();
 
-    const products = await supabase.from('product').select('*').eq("id", productId);
+    const product = await supabase.from('product').select('*').eq("id", productId).maybeSingle();
 
-    if(products.error){
-        return new ApiResponse(products.error.message, null, false, 500);
+    if(product.error){
+        return new ApiResponse(product.error.message, null, false, 500);
     }
 
-    if(products.data.length === 0){
-        return new ApiResponse("No product found with the given ID", null, false, 404);
+    const similarProducts = await supabase.rpc("search_products", {
+        search_term: product.data.title,
+        threshold: 0.13,
+        limit_count: 12
+    });
+    if(similarProducts.error){
+        return new ApiResponse("Error fetching similar products", null, false, 500);
     }
 
-    return new ApiResponse("Products fetched successfully", products.data, true, 200);
+    return new ApiResponse("Products fetched successfully", {productDetails: product.data, similarProducts: similarProducts.data}, true, 200);
 }
