@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { categories } from "@/utils/constants";
 import { useRouter } from "next/navigation";
 import Footer from "./components/Footer";
+import Carousel from "./components/Carousel";
 
 export default function Home() {
 
@@ -73,9 +74,7 @@ export default function Home() {
 						<Link key={index} href={item.link} className="flex items-center gap-2">{<item.icon />}{item.category}</Link>
 					))}
 				</div>
-				<div className="sm:w-2/3 sm:mx-auto m-4">
-					<img src="/Frame 560.png" alt="" className="rounded-md h-full mx-auto" />
-				</div>
+				<Carousel />
 			</div>
 			<div className="sm:px-10 px-3 sm:py-15 py-5">
 				<div className="flex items-center gap-2 my-3 mb-7">
@@ -85,7 +84,7 @@ export default function Home() {
 				<h2 className="sm:text-xl text-md font-semibold">Flash Sales</h2>
 				<div className="grid xl:grid-cols-6 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8">
 					{products.slice(0, 8).map((item, index) => (
-						<Product key={index} id={item.id} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} />
+						<Product key={index} id={item.id} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} inWishlist={item.inWishlist} />
 					))}
 				</div>
 				<div className="flex justify-center mt-8">
@@ -126,7 +125,7 @@ export default function Home() {
 				</div>
 				<div className="grid xl:grid-cols-6 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8 mb-16">
 					{products.slice(0, 4).map((item, index) => (
-						<Product key={index} id={item.id} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} />
+						<Product key={index} id={item.id} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} inWishlist={item.inWishlist} />
 					))}
 				</div>
 				<img src="/Frame 600.png" alt="" className="rounded-md w-[95%] mx-auto" />
@@ -137,7 +136,7 @@ export default function Home() {
 				<h2 className="sm:text-xl text-md font-semibold">Explore Our Products</h2>
 				<div className="grid xl:grid-cols-6 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8">
 					{products.slice(0, 8).map((item, index) => (
-						<Product key={index} id={item.id} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} />
+						<Product key={index} id={item.id} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} inWishlist={item.inWishlist} />
 					))}
 				</div>
 				<div className="flex justify-center mt-8">

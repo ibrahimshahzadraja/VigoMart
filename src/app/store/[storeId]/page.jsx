@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Package, DollarSign, Star, Trash2 } from 'lucide-react';
 import { LuPencil } from "react-icons/lu";
 import { toast } from 'react-toastify';
+import Popup from '@/app/components/Popup';
 
 const Product = ({product}) => {
     return(
@@ -23,6 +24,7 @@ const page = () => {
 
     const [storeData, setStoreData] = useState({});
     const [productData, setProductData] = useState([]);
+    const [productSelected, setProductSelected] = useState(0);
 
     const { storeId } = useParams()
     const router = useRouter();
@@ -39,6 +41,24 @@ const page = () => {
         if(result.success){
             setStoreData(result.data.store);
             setProductData(result.data.products);
+        } else{
+            toast.error(result.message);
+        }
+    }
+
+    async function deleteProduct() {
+        setProductSelected(0);
+        const response = await fetch("/api/product/remove", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ productId: productSelected }),
+        })
+        const result = await response.json();
+        if(result.success){
+            toast.success("Product deleted successfully");
+            getStoreData();
         } else{
             toast.error(result.message);
         }
@@ -136,8 +156,8 @@ const page = () => {
                                 <td className="p-2"><div className="flex items-center gap-1 whitespace-nowrap"><Star className="fill-yellow-400 text-yellow-400" />{product.reviewCount > 0 ? product.stars / product.reviewCount : 0}</div></td>
                                 <td className="p-2">
                                     <div className="flex items-center gap-4 whitespace-nowrap">
-                                    <LuPencil className="cursor-pointer" />
-                                    <Trash2 className="w-4 h-4 cursor-pointer text-red-500" />
+                                        <LuPencil className="cursor-pointer" />
+                                        <Trash2 className="w-4 h-4 cursor-pointer text-red-500" onClick={() => setProductSelected(product.id)} />
                                     </div>
                                 </td>
                             </tr>
@@ -145,6 +165,7 @@ const page = () => {
                     </tbody>
                 </table>
             </div>}
+            {productSelected !== 0 && <Popup message={"Are you sure you want to delete the product?"} redText={"No"} greenText={"Yes"} greenFn={() => deleteProduct()} redFn={() => setProductSelected(0)} clickOutside={() => setProductSelected(0)} />}
         </div>
     )
 }

@@ -25,6 +25,27 @@ function Cart() {
         const data = await res.json();
         if(data.success){
             setCart(data.data);
+            localStorage.setItem('cartItemCount', data.data.length);
+            window.dispatchEvent(new Event("updateNavbar"));
+        } else{
+            toast.error(data.message);
+        }
+    }
+
+    async function removeFromCart(product_id){
+        const res = await fetch("/api/cart/remove", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ product_id }),
+        });
+        const data = await res.json();
+        if(data.success){
+            toast.success(data.message);
+            setCart(prevCart => prevCart.filter(item => item.product.id !== product_id));
+            localStorage.setItem('cartItemCount', cart.length - 1);
+            window.dispatchEvent(new Event("updateNavbar"));
         } else{
             toast.error(data.message);
         }
@@ -69,7 +90,7 @@ function Cart() {
                             <div className='flex flex-col justify-center items-center gap-3'>
                                 <div className='flex items-center gap-8 text-gray-500'>
                                     <FaRegHeart className='w-5 h-5 cursor-pointer' />
-                                    <RiDeleteBinLine className='w-5 h-5 cursor-pointer' />
+                                    <RiDeleteBinLine className='w-5 h-5 cursor-pointer' onClick={() => removeFromCart(item.product.id)} />
                                 </div>
                             </div>
                             <div className="flex items-center">
@@ -79,6 +100,23 @@ function Cart() {
                             </div>
                         </div>
                     </div>))}
+                    <div className='float-right'>
+                        <div className='border-2 border-gray-400 rounded-md p-4 w-fit'>
+                            <h2 className='font-medium text-lg'>Cart Total</h2>
+                            <div className='border-b my-3 border-gray-300 pb-1 flex justify-between w-[200px]'>
+                                <span>Subtotal:</span><span>Rs. {cart.length > 0 ? cart.reduce((total, item) => total + (item.product.price * item.quantity), 0) : 0}</span>
+                            </div>
+                            <div className='border-b my-3 border-gray-300 pb-1 flex justify-between w-[200px]'>
+                                <span>Shipping:</span><span>Rs. {cart.length * 140}</span>
+                            </div>
+                            <div className='border-b my-3 border-gray-300 pb-1 flex justify-between w-[200px]'>
+                                <span>Total:</span><span>Rs. {cart.length > 0 ? cart.reduce((total, item) => total + (item.product.price * item.quantity), 0) + (cart.length * 140) : 0}</span>
+                            </div>
+                            <div className='flex justify-center mt-6'>
+                                <button className='bg-secondary text-white rounded-md px-4 py-1 cursor-pointer'>Proceed to Checkout</button>
+                            </div>
+                        </div>
+                    </div>
             </div>
         </>
     )

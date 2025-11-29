@@ -43,13 +43,15 @@ function Products() {
         <div>
             <div className="grid xl:grid-cols-6 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8">
                 {products.slice(0, 8).map((p, index) => {
-                    let item;
+                    let item, inWishlist;
                     if(q){
                         item = p.product_row
+                        inWishlist = p.inWishlist;
                     } else{
                         item = p
+                        inWishlist = p.inWishlist;
                     }
-                    return (<Product key={index} id={item.id} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} />)
+                    return (<Product key={index} id={item.id} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} inWishlist={inWishlist} />)
                 })}
             </div>
         </div>

@@ -27,23 +27,31 @@ export async function middleware(req) {
     error,
   } = await supabase.auth.getUser();
 
-  if (error || !user) {
+  if ((error || !user) && !req.nextUrl.pathname.startsWith("/api")){
     return NextResponse.redirect(new URL("/auth?auth_type=login", req.url));
   }
 
-  res.headers.set("x-user-email", user.email);
+  res.headers.set("x-user-email", user?.email);
 
   return res;
 }
 
 export const config = {
     matcher: [
+      "/api/users/getUser",
       "/api/product/add",
+      "/api/product/get",
+      "/api/product/getById",
+      "/api/product/getSimilar",
+      "/api/product/remove",
       "/api/store/create",
       "/api/store/getById",
-      "/api/users/getUser",
+      "/api/store/getStores",
       "/api/cart/add",
       "/api/cart/get",
+      "/api/cart/remove",
+      "/api/wishlist/toggle",
+      "/api/wishlist/get",
       "/store/create",
     ]
 };

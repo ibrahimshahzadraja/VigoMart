@@ -4,13 +4,18 @@ import { useForm } from "react-hook-form"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import { SplitText } from "gsap/all"
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { toast } from "react-toastify";
+import { useMediaQuery } from "react-responsive";
 
 export default function Signup() {
 
     const searchParams = useSearchParams();
     const [isLogin, setIsLogin] = useState(true);
+
+    const isMobile = useMediaQuery({ query: '(max-width: 768px)' });
+
+    const router = useRouter();
 
     const {
         register,
@@ -33,11 +38,12 @@ export default function Signup() {
 
         if(result.success && isLogin){
             localStorage.setItem('user', JSON.stringify(result.data));
+            window.dispatchEvent(new Event("updateUser"));
         }
         
         if(result.success){
             toast.success(result.message);
-            window.location.href = "/";
+            router.push("/");
         } else{
             toast.error(result.message);
         }
@@ -61,6 +67,7 @@ export default function Signup() {
 
     useGSAP(() => {
         if (typeof window === "undefined") return;
+        if(isMobile) return;
         const authType = searchParams.get("auth_type");
         setIsLogin(authType === "signup" ? true : false);
         gsap.fromTo(".image", {opacity: 0, x: -50}, {opacity: 1, x: 0, duration: 1})
@@ -70,6 +77,7 @@ export default function Signup() {
 
   useGSAP(() => {
     if (typeof window === "undefined") return;
+    if(isMobile) return;
     const tl = gsap.timeline();
 
     tl.to(".auth-text", {
@@ -94,6 +102,7 @@ export default function Signup() {
 
   useGSAP(() => {
     if (typeof window === "undefined") return;
+    if(isMobile) return;
     const tl = gsap.timeline();
 
     tl.to(".button", {
@@ -118,6 +127,7 @@ export default function Signup() {
 
     useGSAP(() => {
     if (typeof window === "undefined") return;
+    if(isMobile) return;
     const tl = gsap.timeline();
 
     tl.to(".auth-bottom-text", {
@@ -146,7 +156,7 @@ export default function Signup() {
 
     return (
         <>
-            <div className="flex justify-center items-center my-10 gap-10 h-[71vh]">
+            <div className="flex justify-center items-center my-10 gap-10 h-[71vh] max-h-[420px]">
                 <img src="/Side Image.png" alt="" className="image w-[32vw] sm:flex hidden flex-col items-center shadow-[0_0_15px_rgba(0,0,0,0.2)] rounded-xl h-full object-cover" />
                 <div className="form sm:w-[32vw] w-[80vw] h-full flex flex-col relative items-center shadow-[0_0_15px_rgba(0,0,0,0.2)] rounded-xl lg:px-14 sm:px-5 px-10 z-10 bg-white">
                     <div className="w-full my-2">

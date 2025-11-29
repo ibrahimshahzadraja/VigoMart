@@ -30,6 +30,7 @@ const page = () => {
             body: JSON.stringify({ productId }),
         });
         const data = await res.json();
+        console.log(data);
         if(data.success){
             setProductDetails(data.data.productDetails);
             setProducts(data.data.similarProducts);
@@ -57,6 +58,10 @@ const page = () => {
         });
         const data = await res.json();
         if(data.success){
+            if(!data.data.isUpdated){
+                localStorage.setItem('cartItemCount', parseInt(localStorage.getItem('cartItemCount') || '0') + 1);
+                window.dispatchEvent(new Event("updateNavbar"));
+            }
             toast.success(data.message);
         } else{
             toast.error(data.message);
@@ -126,7 +131,7 @@ const page = () => {
             <div className="grid xl:grid-cols-6 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8 mb-16">
                 {products.slice(0, 4).map((item, index) => {
                     const p = item.product_row
-                    return (<Product key={index} id={p.id} image={p.images[0]} title={p.title} price={p.price} sold={p.sold} stars={p.stars} reviewCount={p.reviewCount} />)
+                    return (<Product key={index} id={p.id} image={p.images[0]} title={p.title} price={p.price} sold={p.sold} stars={p.stars} reviewCount={p.reviewCount} inWishlist={item.inWishlist} />)
                 })}
             </div>
             <Footer />

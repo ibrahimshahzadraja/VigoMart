@@ -96,12 +96,12 @@ const ImageUploader = () => {
                     <div className="flex gap-8 sm:flex-row flex-col">
                         <div className="flex flex-1 flex-col gap-1">
                             <label className="font-medium">Price (PKR) <span className="text-red-500 font-bold">*</span></label>
-                            <input type="number" placeholder="0.00" className="bg-gray-100 px-3 py-1 rounded-md" {...register("price", {required: { value: true, message: "This field is required" }})} />
+                            <input type="number" placeholder="0.00" className="bg-gray-100 px-3 py-1 rounded-md" {...register("price", {required: { value: true, message: "This field is required" }, min: {value: 10, message: "Price cannot be less than 10"}})} />
                             {errors.price && <p className="text-red-500">{errors.price.message}</p>}
                         </div>
                         <div className="flex flex-1 flex-col gap-1">
                             <label className="font-medium">Quantity <span className="text-red-500 font-bold">*</span></label>
-                            <input type="number" placeholder="0" className="bg-gray-100 px-3 py-1 rounded-md" {...register("quantity", {required: { value: true, message: "This field is required" }})} />
+                            <input type="number" placeholder="0" className="bg-gray-100 px-3 py-1 rounded-md" {...register("quantity", {required: { value: true, message: "This field is required" }, min: {value: 1, message: "Quantity cannot be less than 1"}})} />
                             {errors.quantity && <p className="text-red-500">{errors.quantity.message}</p>}
                         </div>
                     </div>
