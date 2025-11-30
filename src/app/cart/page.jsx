@@ -12,6 +12,7 @@ import { useRouter } from 'next/navigation';
 function Cart() {
 
     const [cart, setCart] = useState([]);
+    const [selected, setSelected] = useState([]);
 
     const router = useRouter();
 
@@ -44,6 +45,7 @@ function Cart() {
         if(data.success){
             toast.success(data.message);
             setCart(prevCart => prevCart.filter(item => item.product.id !== product_id));
+            setSelected(prev => prev.filter(item => item.product.id !== product_id));
             localStorage.setItem('cartItemCount', cart.length - 1);
             window.dispatchEvent(new Event("updateNavbar"));
         } else{
@@ -79,6 +81,11 @@ function Cart() {
                 {cart.map((item, index) => (
                     <div className='flex justify-between items-start my-4' key={index}>
                         <div className='flex items-center gap-4'>
+                            <input type="checkbox" className="cursor-pointer" checked={selected.some(s => s.product.id === item.product.id)} onChange={() => {
+                            setSelected(prev => {
+                                const exists = prev.some(s => s.product.id === item.product.id);
+                                if (exists) return prev.filter(s => s.product.id !== item.product.id);
+                                else return [...prev, item];});}}/>
                             <img src={item.product.images[0]} className='w-20 h-20 object-contain' alt="" />
                             <div>
                                 <span className='font-medium cursor-pointer flex gap-1 items-center' onClick={() => router.push(`/store/${item.store.id}`)}><CiShop />{item.store.name}<FaAngleRight className='mx-2' /></span>
@@ -104,16 +111,16 @@ function Cart() {
                         <div className='border-2 border-gray-400 rounded-md p-4 w-fit'>
                             <h2 className='font-medium text-lg'>Cart Total</h2>
                             <div className='border-b my-3 border-gray-300 pb-1 flex justify-between w-[200px]'>
-                                <span>Subtotal:</span><span>Rs. {cart.length > 0 ? cart.reduce((total, item) => total + (item.product.price * item.quantity), 0) : 0}</span>
+                                <span>Subtotal:</span><span>Rs. {selected.length > 0 ? selected.reduce((total, item) => total + (item.product.price * item.quantity), 0) : 0}</span>
                             </div>
                             <div className='border-b my-3 border-gray-300 pb-1 flex justify-between w-[200px]'>
-                                <span>Shipping:</span><span>Rs. {cart.length * 140}</span>
+                                <span>Shipping:</span><span>Rs. {selected.length * 140}</span>
                             </div>
                             <div className='border-b my-3 border-gray-300 pb-1 flex justify-between w-[200px]'>
-                                <span>Total:</span><span>Rs. {cart.length > 0 ? cart.reduce((total, item) => total + (item.product.price * item.quantity), 0) + (cart.length * 140) : 0}</span>
+                                <span>Total:</span><span>Rs. {selected.length > 0 ? selected.reduce((total, item) => total + (item.product.price * item.quantity), 0) + (selected.length * 140) : 0}</span>
                             </div>
                             <div className='flex justify-center mt-6'>
-                                <button className='bg-secondary text-white rounded-md px-4 py-1 cursor-pointer'>Proceed to Checkout</button>
+                                <button disabled={selected.length <= 0} className='bg-secondary text-white rounded-md px-4 py-1 cursor-pointer' onClick={() => {localStorage.setItem("checkoutItems", JSON.stringify(selected)); router.push("/checkout")}}>Proceed to Checkout</button>
                             </div>
                         </div>
                     </div>

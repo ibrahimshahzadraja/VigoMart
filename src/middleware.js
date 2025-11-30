@@ -52,6 +52,7 @@ export const config = {
       "/api/cart/remove",
       "/api/wishlist/toggle",
       "/api/wishlist/get",
+      "/api/order/place",
       "/store/create",
     ]
 };

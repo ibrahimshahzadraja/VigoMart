@@ -10,8 +10,6 @@ export async function GET(req){
         return new ApiResponse("User not found", null, false, 404);
     }
 
-    console.log(user);
-
     const cartItems = await supabase.from("cart").select("id, quantity, product (id, title, price, images, quantity), store (id, name)").eq("userId", user.data.id);
 
     if(cartItems.error){
