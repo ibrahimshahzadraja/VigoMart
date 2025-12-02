@@ -2,15 +2,18 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify';
+import { useRouter } from 'next/navigation';
 
 function Checkout() {
 
     const [checkoutItems, setCheckoutItems] = useState([]);
+    const router = useRouter();
 
     const {
         register,
         handleSubmit,
         watch,
+        setValue,
         formState: { errors },
         clearErrors
     } = useForm();
@@ -29,13 +32,30 @@ function Checkout() {
             toast.success(res.message);
             localStorage.removeItem('checkoutItems');
             window.dispatchEvent(new Event("updateNavbar"));
+            router.push(`/order/${res.data}`)
         } else{
             toast.error(res.message);
         }
     }
 
+    async function loadInfo(){
+        const res = await fetch("/api/users/getUser", {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+        const data = await res.json();
+        if(data.success){
+            console.log(data.data);
+            setValue("phoneNumber", data.data.phoneNumber);
+            setValue("address",data.data.address);
+        }
+    }
+
     useEffect(() => {
         localStorage.getItem('checkoutItems') && setCheckoutItems(JSON.parse(localStorage.getItem('checkoutItems')));
+        loadInfo();
     }, []);
 
     return (

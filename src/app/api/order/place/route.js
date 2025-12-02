@@ -8,7 +8,7 @@ export async function POST(req) {
     const user = await supabase.from("users").select("*").eq("email", userEmail).single();
 
     if(user.error || !user.data){
-        return new ApiResponse("User not found", null, false, 404);
+        return new ApiResponse("User not found", null, false, 401);
     }
 
     if(saveInfo){
@@ -18,16 +18,19 @@ export async function POST(req) {
         }
     }
 
+    let orderId;
+
     for(const item of items){
-        const {error} = await supabase.from("order").insert({productId: item.product.id, quantity: item.quantity, total: item.quantity * item.product.price, storeId: item.store.id, state: "pending", userId: user.data.id});
-        if(error){
+        const order = await supabase.from("order").insert({productId: item.product.id, quantity: item.quantity, total: item.quantity * item.product.price, storeId: item.store.id, status: "pending", userId: user.data.id}).select();
+        if(order.error){
             return new ApiResponse("Order Placing Failed", null, false, 500);
         }
+        orderId = order.data[0].id;
         const cartItem = await supabase.from("cart").delete().eq("id", item.id);
         if(cartItem.error){
             console.log(cartItem.error)
         }
     }
 
-    return new ApiResponse("Order placed successfully", null, true, 200);
+    return new ApiResponse("Order placed successfully", orderId, true, 200);
 }

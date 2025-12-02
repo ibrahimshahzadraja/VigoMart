@@ -53,6 +53,10 @@ export const config = {
       "/api/wishlist/toggle",
       "/api/wishlist/get",
       "/api/order/place",
+      "/api/order/myOrders",
+      "/api/order/getById",
+      "/api/order/updateStatus",
+      "/api/order/getAssignedOrders",
       "/store/create",
     ]
 };
