@@ -31,6 +31,7 @@ function Checkout() {
         if(res.success){
             toast.success(res.message);
             localStorage.removeItem('checkoutItems');
+            localStorage.setItem("cartItemCount",Number(localStorage.getItem("cartItemCount")) - checkoutItems.length)
             window.dispatchEvent(new Event("updateNavbar"));
             router.push(`/order/${res.data}`)
         } else{

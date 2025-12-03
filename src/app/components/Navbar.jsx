@@ -11,6 +11,7 @@ const Navbar = () => {
     const [isLoggedIn, setIsLoggedIn] = React.useState(false);
     const [search, setSearch] = React.useState("");
     const [cartItems, setCartItems] = React.useState(0);
+    const [user, setUser] = React.useState();
 
     const router = useRouter();
 
@@ -30,6 +31,7 @@ const Navbar = () => {
         const data = await res.json();
         if(data.success){
             localStorage.setItem('user', JSON.stringify(data.data));
+            setUser(data.data)
             setIsLoggedIn(true);
         } else{
             localStorage.removeItem('user');
@@ -57,7 +59,7 @@ const Navbar = () => {
             window.removeEventListener("updateNavbar", updateNavbar);
             window.removeEventListener("updateUser", updateUser);
         }
-    })
+    }, [])
 
     return (
         <>
@@ -65,8 +67,8 @@ const Navbar = () => {
                 <h1 className='text-xl font-bold'>VigoMart</h1>
                 <div className='gap-5 lg:gap-10 md:flex hidden'>
                     <Link href={"/"} className='cursor-pointer'>Home</Link>
-                    <Link href={"/"} className='cursor-pointer'>Contact</Link>
-                    <Link href={"/"} className='cursor-pointer'>About</Link>
+                    <Link href={user?.role === "admin" ? "/admin" : user?.role === "staff" ? "/order/update-status" : ""} className='cursor-pointer'>Dashboard</Link>
+                    <Link href={"/order/history"} className='cursor-pointer'>Orders</Link>
                     <Link href={ isLoggedIn ? "/store/mystore" : "/auth?auth_type=signup"} className='cursor-pointer'>{isLoggedIn ? "My Store" : "Sign Up"}</Link>
                 </div>
                 <div className='flex justify-center items-center gap-3'>

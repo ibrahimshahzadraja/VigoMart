@@ -48,7 +48,7 @@ function page() {
                     <p className="text-gray-600 mb-1">New Stores</p>
                     <p className="text-gray-900">{data?.stores | 0}</p>
                 </div>
-                <div className='flex flex-col gap-4 rounded-xl cursor-pointer border border-gray-300 bg-white p-5 max-w-[220px] w-full'>
+                <div onClick={() => router.push("/order/assign")} className='flex flex-col gap-4 rounded-xl cursor-pointer border border-gray-300 bg-white p-5 max-w-[220px] w-full'>
                     <div className="flex items-center justify-between mb-4">
                     <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
                         <Package className="w-6 h-6 text-purple-600" />

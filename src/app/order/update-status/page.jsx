@@ -75,7 +75,9 @@ function StaffOrdersPage() {
                 <p className="text-gray-500">No assigned orders yet.</p>
             ) : (
                 <div className="space-y-6">
-                    {orders.map((order, index) => (
+                    {orders.map((order, index) => {
+                        if(order.status === "delivered") return;
+                        return(
                         <div
                             key={index}
                             className="border rounded-lg p-4 flex flex-col md:flex-row md:justify-between items-start md:items-center shadow-sm hover:shadow-md transition-shadow"
@@ -139,7 +141,7 @@ function StaffOrdersPage() {
                                 </p>
                             </div>
                         </div>
-                    ))}
+                    )})}
                 </div>
             )}
         </div>

@@ -34,11 +34,11 @@ function Wishlist() {
         });
         const data = await res.json();
         if(data.success){
+            await removeFromWishlist(productId);
             if(!data.data.isUpdated){
                 localStorage.setItem('cartItemCount', parseInt(localStorage.getItem('cartItemCount') || '0') + 1);
                 window.dispatchEvent(new Event("updateNavbar"));
             }
-            toast.success(data.message);
         } else{
             toast.error(data.message);
         }
@@ -54,7 +54,6 @@ function Wishlist() {
         });
         const data = await res.json();
         if(data.success){
-            toast.success(data.message);
             setWishlist(prevWishlist => prevWishlist.filter(item => item.product.id !== productId));
         } else{
             toast.error(data.message);

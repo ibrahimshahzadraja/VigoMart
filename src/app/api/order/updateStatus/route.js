@@ -13,8 +13,6 @@ export async function POST(req){
 
     const order = await supabase.from("order").select("*").eq("id", orderId).single();
 
-    console.log(order)
-
     if(order.error){
         return new ApiResponse("Order not found", null, false, 500);
     }
@@ -23,7 +21,12 @@ export async function POST(req){
         return new ApiResponse("You cannot update order status", null, false, 400);
     }
 
-    const updatedOrder = await supabase.from("order").update({status}).eq("id", order.data.id);
+    let updatedOrder;
+    if(status === "delivered"){
+        updatedOrder = await supabase.from("order").update({status, paid: true}).eq("id", order.data.id);
+    } else{
+        updatedOrder = await supabase.from("order").update({status}).eq("id", order.data.id);
+    }
 
     if(updatedOrder.error){
         return new ApiResponse("Failed to update order status", null, false, 500);
