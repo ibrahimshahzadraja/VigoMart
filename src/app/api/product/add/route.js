@@ -29,6 +29,10 @@ export async function POST(req) {
         return new ApiResponse("You don't own this store", null, false, 400);
     }
 
+    if(!store.data.verified){
+        return new ApiResponse("Store is not verified by Admin", null, false, 400);
+    }
+
     if (!title || !description || !category || !price || !quantity || !storeId) {
         return new ApiResponse("All fields are required", null, false, 400);
     }

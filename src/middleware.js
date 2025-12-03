@@ -39,6 +39,9 @@ export async function middleware(req) {
 export const config = {
     matcher: [
       "/api/users/getUser",
+      "/api/users/getStaff",
+      "/api/users/updateRole",
+      "/api/users/getData",
       "/api/product/add",
       "/api/product/get",
       "/api/product/getById",
@@ -47,6 +50,8 @@ export const config = {
       "/api/store/create",
       "/api/store/getById",
       "/api/store/getStores",
+      "/api/store/getUnverifiedStores",
+      "/api/store/verify",
       "/api/cart/add",
       "/api/cart/get",
       "/api/cart/remove",
