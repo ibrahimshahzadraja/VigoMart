@@ -11,7 +11,7 @@ import Carousel from "./components/Carousel";
 
 export default function Home() {
 
-	const [products, setProducts] = useState([]);
+	const [products, setProducts] = useState(null);
 	const categoriesRef = useRef(null);
 	const containerRef = useRef(null);
 	const scrollTween = useRef(null);
@@ -66,6 +66,10 @@ export default function Home() {
 		getProducts();
 	}, [])
 
+	const Skeleton = ({ className }) => (
+        <div className={`bg-gray-300 animate-pulse ${className}`} />
+    );
+
 	return (
 		<>
 			<div className="flex sm:h-[300px]">
@@ -83,9 +87,9 @@ export default function Home() {
 				</div>
 				<h2 className="sm:text-xl text-md font-semibold">Flash Sales</h2>
 				<div className="grid xl:grid-cols-6 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8">
-					{products.slice(0, 8).map((item, index) => (
+					{products ? products.slice(0, 8).map((item, index) => (
 						<Product key={index} id={item.id} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} inWishlist={item.inWishlist} />
-					))}
+					)) : Array(4).fill(0).map((_, index) => <Skeleton key={index} className="sm:w-40 w-34 sm:h-64 h-40 rounded-md" />)}
 				</div>
 				<div className="flex justify-center mt-8">
 					<button className="bg-secondary px-4 py-2 rounded-sm text-white sm:text-base text-sm cursor-pointer" onClick={() => router.push("/products")}>View All Products</button>
@@ -124,9 +128,9 @@ export default function Home() {
 					<button className="bg-secondary sm:px-4 sm:py-2 px-2 py-1 rounded-sm text-white cursor-pointer" onClick={() => router.push("/products")}>View All</button>
 				</div>
 				<div className="grid xl:grid-cols-6 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8 mb-16">
-					{products.slice(0, 4).map((item, index) => (
+					{products ? products.slice(0, 8).map((item, index) => (
 						<Product key={index} id={item.id} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} inWishlist={item.inWishlist} />
-					))}
+					)) : Array(4).fill(0).map((_, index) => <Skeleton key={index} className="sm:w-40 w-34 sm:h-50 h-40 rounded-md" />)}
 				</div>
 				<img src="/Frame 600.png" alt="" className="rounded-md w-[95%] mx-auto" />
 				<div className="flex items-center gap-2 mt-14 mb-7">
@@ -135,9 +139,9 @@ export default function Home() {
 				</div>
 				<h2 className="sm:text-xl text-md font-semibold">Explore Our Products</h2>
 				<div className="grid xl:grid-cols-6 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 place-items-center gap-8 my-8">
-					{products.slice(0, 8).map((item, index) => (
+					{products ? products.slice(0, 8).map((item, index) => (
 						<Product key={index} id={item.id} image={item.images[0]} title={item.title} price={item.price} sold={item.sold} stars={item.stars} reviewCount={item.reviewCount} inWishlist={item.inWishlist} />
-					))}
+					)) : Array(4).fill(0).map((_, index) => <Skeleton key={index} className="sm:w-40 w-34 sm:h-50 h-40 rounded-md" />)}
 				</div>
 				<div className="flex justify-center mt-8">
 					<button className="bg-secondary px-4 py-2 rounded-sm text-white sm:text-base text-sm cursor-pointer" onClick={() => router.push("/products")}>View All Products</button>

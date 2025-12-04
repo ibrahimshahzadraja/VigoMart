@@ -10,7 +10,7 @@ export async function GET(req){
         return new ApiResponse("User not found", null, false, 401);
     }
 
-    const orders = await supabase.from("order").select("quantity, total, store (id, name), product (id, title, images, price), paid, status").eq("userId", user.data.id);
+    const orders = await supabase.from("order").select("id, quantity, total, store (id, name), product (id, title, images, price), paid, status").eq("userId", user.data.id);
 
     if(orders.error){
         return new ApiResponse("Order fetch unsuccessfull", null, false, 500);

@@ -3,9 +3,11 @@ import React, { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { CiShop } from "react-icons/ci";
 import { FaAngleRight } from "react-icons/fa";
+import { useRouter } from 'next/navigation';
 
 function Page() {
     const [orders, setOrders] = useState([]);
+    const router = useRouter();
 
     async function getOrderHistory() {
         try {
@@ -71,6 +73,7 @@ function Page() {
                                 <p className={`px-2 py-1 rounded-full text-sm ${statusColors[order.status]}`}>
                                     {order.status.replace(/_/g, " ").toUpperCase()}
                                 </p>
+                                {order.paid && <button onClick={() => router.push(`/order/${order.id}/review`)} className="bg-secondary px-3 py-1 rounded-md text-white cursor-pointer">Write a Review</button>}
                             </div>
                         </div>
                     ))}

@@ -64,6 +64,8 @@ export const config = {
       "/api/order/getAssignedOrders",
       "/api/order/getPendingOrders",
       "/api/order/assignOrder",
+      "/api/review/add",
+      "/api/review/get",
       "/store/create",
     ]
 };

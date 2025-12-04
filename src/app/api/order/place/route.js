@@ -22,7 +22,12 @@ export async function POST(req) {
 
     for(const item of items){
         const order = await supabase.from("order").insert({productId: item.product.id, quantity: item.quantity, total: item.quantity * item.product.price, storeId: item.store.id, status: "pending", userId: user.data.id}).select();
-        if(order.error){
+        const productData = await supabase.from("product").select("sold").eq("id", item.product.productId).single();
+        const newSold = productData.data.sold + 1;
+
+        const {error} = await supabase.from("product").update({ sold: newSold }).eq("id", item.product.productId);
+
+        if(order.error || error){
             return new ApiResponse("Order Placing Failed", null, false, 500);
         }
         orderId = order.data[0].id;
