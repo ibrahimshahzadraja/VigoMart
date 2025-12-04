@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { toast } from 'react-toastify';
-import { Star } from 'lucide-react';
+import { Star, DollarSign } from 'lucide-react';
 import { GoPlus } from "react-icons/go";
 import { LuMinus } from "react-icons/lu";
 import { FaRegHeart } from "react-icons/fa";
@@ -12,6 +12,7 @@ import Product from '@/app/components/Product';
 import Footer from '@/app/components/Footer';
 import { IoCartOutline } from "react-icons/io5";
 import Review from '@/app/components/Review';
+import BargainPopup from '@/app/components/Bargain';
 
 const page = () => {
 
@@ -22,6 +23,7 @@ const page = () => {
     const [quantity, setQuantity] = useState(1);
     const [products, setProducts] = useState([]);
     const [reviews, setReviews] = useState([]);
+    const [isBargainOpen, setIsBargainOpen] = useState(false);
 
     async function getProductDetails(){
         const res = await fetch("/api/product/getById", {
@@ -79,6 +81,22 @@ const page = () => {
                 localStorage.setItem('cartItemCount', parseInt(localStorage.getItem('cartItemCount') || '0') + 1);
                 window.dispatchEvent(new Event("updateNavbar"));
             }
+            toast.success(data.message);
+        } else{
+            toast.error(data.message);
+        }
+    }
+
+    async function bargain(offer){
+        const res = await fetch("/api/offer/make", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ productId, offer }),
+        });
+        const data = await res.json();
+        if(data.success){
             toast.success(data.message);
         } else{
             toast.error(data.message);
@@ -154,6 +172,8 @@ const page = () => {
                             <button className="sm:px-3 px-1 sm:py-[6px] py-0 bg-gray-100 hover:bg-secondary hover:text-white transition-all cursor-pointer flex items-center justify-center" onClick={() => updateQuantity("increment")}><GoPlus className="w-5 h-5" /></button>
                         </div>
                         <button className='bg-secondary sm:px-8 px-3 sm:py-2 py-[2px] rounded-md text-white cursor-pointer flex items-center gap-1' onClick={addToCart}><IoCartOutline />Add to Cart</button>
+                        <button className='bg-secondary sm:px-8 px-3 sm:py-2 py-[2px] rounded-md text-white cursor-pointer flex items-center gap-1' onClick={() => setIsBargainOpen(true)}><DollarSign />Offer Your Price</button>
+                        <BargainPopup price={productDetails?.price} isOpen={isBargainOpen} onClose={() => setIsBargainOpen(false)} onSubmit={bargain} />
                         <button className='sm:p-[10px] p-1 border border-gray-300 rounded-md cursor-pointer hover:bg-secondary hover:text-white transition-all'><FaRegHeart className='sm:w-5 w-4 sm:h-5 h-4' /></button>
                     </div>
                     <div className='flex items-center gap-3'>

@@ -66,6 +66,10 @@ export const config = {
       "/api/order/assignOrder",
       "/api/review/add",
       "/api/review/get",
+      "/api/offer/make",
+      "/api/offer/get",
+      "/api/offer/accept",
+      "/api/offer/reject",
       "/store/create",
     ]
 };

@@ -11,7 +11,6 @@ function Products() {
 
 	async function getProducts(){
         let response;
-        console.log("Query:", q);
         if(q){
             response = await fetch("/api/product/getSimilar", {
                 method: "POST",

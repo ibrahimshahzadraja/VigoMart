@@ -22,10 +22,11 @@ export async function POST(req) {
 
     for(const item of items){
         const order = await supabase.from("order").insert({productId: item.product.id, quantity: item.quantity, total: item.quantity * item.product.price, storeId: item.store.id, status: "pending", userId: user.data.id}).select();
-        const productData = await supabase.from("product").select("sold").eq("id", item.product.productId).single();
+        const productData = await supabase.from("product").select("*").eq("id", item.product.id).single();
+        console.log(productData)
         const newSold = productData.data.sold + 1;
 
-        const {error} = await supabase.from("product").update({ sold: newSold }).eq("id", item.product.productId);
+        const {error} = await supabase.from("product").update({ sold: newSold }).eq("id", item.product.id);
 
         if(order.error || error){
             return new ApiResponse("Order Placing Failed", null, false, 500);

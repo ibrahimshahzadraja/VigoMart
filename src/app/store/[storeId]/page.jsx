@@ -75,7 +75,10 @@ const page = () => {
                     <h2 className='font-bold sm:text-2xl text-xl'>{storeData.name}</h2>
                     <p className='text-gray-600 sm:text-sm xs:text-xs text-[8px]'>Manage your products and view sales analytics</p>
                 </div>
-                <button onClick={() => router.push(`/store/${storeId}/product/add`)} className='flex items-center gap-1 bg-secondary text-white px-2 pr-3 py-1 rounded-md cursor-pointer sm:text-base text-xs'><GoPlus className='w-5 h-5' />Add Product</button>
+                <div className='flex items-center gap-6'>
+                    <button onClick={() => router.push(`/store/${storeId}/product/add`)} className='flex items-center gap-1 bg-secondary text-white px-2 pr-3 py-1 rounded-md cursor-pointer sm:text-base text-xs'><GoPlus className='w-5 h-5' />Add Product</button>
+                    <button onClick={() => router.push(`/store/${storeId}/offers`)} className='flex items-center gap-1 bg-secondary text-white px-2 pr-3 py-1 rounded-md cursor-pointer sm:text-base text-xs'><DollarSign />Show Offers</button>
+                </div>
             </div>
             <div className='grid md:grid-cols-4 grid-cols-2 place-items-center gap-4'>
                 <div className='flex flex-col gap-4 rounded-xl border border-gray-300 bg-white p-5 max-w-[220px] w-full'>
