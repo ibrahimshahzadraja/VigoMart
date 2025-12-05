@@ -64,12 +64,14 @@ export const config = {
       "/api/order/getAssignedOrders",
       "/api/order/getPendingOrders",
       "/api/order/assignOrder",
+      "/api/order/bargainOrder",
       "/api/review/add",
       "/api/review/get",
       "/api/offer/make",
       "/api/offer/get",
       "/api/offer/accept",
       "/api/offer/reject",
+      "/api/offer/getOffers",
       "/store/create",
     ]
 };

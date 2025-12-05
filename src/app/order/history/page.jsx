@@ -4,6 +4,7 @@ import { toast } from 'react-toastify';
 import { CiShop } from "react-icons/ci";
 import { FaAngleRight } from "react-icons/fa";
 import { useRouter } from 'next/navigation';
+import { BiSolidOffer } from "react-icons/bi";
 
 function Page() {
     const [orders, setOrders] = useState([]);
@@ -48,7 +49,10 @@ function Page() {
 
     return (
         <div className="p-6 max-w-6xl mx-auto">
-            <h1 className="text-2xl font-bold mb-6">Order History</h1>
+            <div className='flex gap-4 items-center justify-between'>
+                <h1 className="text-2xl font-bold mb-6">Order History</h1>
+                <button onClick={() => router.push("/offer")} className='px-3 py-1 rounded-md bg-secondary text-white cursor-pointer flex gap-2 items-center'><BiSolidOffer />My Offers</button>
+            </div>
 
             {orders.length === 0 ? (
                 <p className="text-gray-500">You have no orders yet.</p>

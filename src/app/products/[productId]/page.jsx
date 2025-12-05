@@ -87,13 +87,13 @@ const page = () => {
         }
     }
 
-    async function bargain(offer){
+    async function bargain(offer, qnt){
         const res = await fetch("/api/offer/make", {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ productId, offer }),
+            body: JSON.stringify({ productId, offer, quantity: qnt }),
         });
         const data = await res.json();
         if(data.success){
@@ -173,7 +173,7 @@ const page = () => {
                         </div>
                         <button className='bg-secondary sm:px-8 px-3 sm:py-2 py-[2px] rounded-md text-white cursor-pointer flex items-center gap-1' onClick={addToCart}><IoCartOutline />Add to Cart</button>
                         <button className='bg-secondary sm:px-8 px-3 sm:py-2 py-[2px] rounded-md text-white cursor-pointer flex items-center gap-1' onClick={() => setIsBargainOpen(true)}><DollarSign />Offer Your Price</button>
-                        <BargainPopup price={productDetails?.price} isOpen={isBargainOpen} onClose={() => setIsBargainOpen(false)} onSubmit={bargain} />
+                        <BargainPopup price={productDetails?.price} isOpen={isBargainOpen} onClose={() => setIsBargainOpen(false)} onSubmit={bargain} maxQuantity={productDetails?.quantity}  />
                         <button className='sm:p-[10px] p-1 border border-gray-300 rounded-md cursor-pointer hover:bg-secondary hover:text-white transition-all'><FaRegHeart className='sm:w-5 w-4 sm:h-5 h-4' /></button>
                     </div>
                     <div className='flex items-center gap-3'>
@@ -184,7 +184,7 @@ const page = () => {
             </div>
             <div className='px-8 mt-8'>
                 <h2 className='sm:text-2xl my-4 text-xl font-bold text-gray-800'>Reviews</h2>
-                {reviews.length < 0 ? <p className="text-gray-500">You have no orders yet.</p> : reviews.map((review, index) => (
+                {reviews.length <= 0 ? <p className="text-gray-500">No reviews yet.</p> : reviews.map((review, index) => (
                     <Review review={review} key={index} />
                 ))}
             </div>

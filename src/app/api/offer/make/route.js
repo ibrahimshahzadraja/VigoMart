@@ -2,7 +2,7 @@ import ApiResponse from "@/helpers/ApiResponse";
 import { supabase } from "@/supabase";
 
 export async function POST(req){
-    const { productId, offer } = await req.json();
+    const { productId, offer, quantity } = await req.json();
 
     const userEmail = req.headers.get("x-user-email");
 
@@ -23,8 +23,12 @@ export async function POST(req){
     if(offerExist.data){
         return new ApiResponse("Offer was already made to this product");
     }
+
+    if(quantity < 1 || quantity > 10 || quantity > product.data.quantity){
+        return new ApiResponse("Invalid quantity", null, false, 400);
+    }
     
-    const {error} = await supabase.from("offer").insert({userId: user.data.id, productId, offer, isAccepted: false, storeId: product.data.storeId});
+    const {error} = await supabase.from("offer").insert({userId: user.data.id, productId, offer, quantity, storeId: product.data.storeId});
     
     if (error){
         return new ApiResponse("Error while making Offer", null, false, 400);

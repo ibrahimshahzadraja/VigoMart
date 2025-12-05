@@ -71,6 +71,7 @@ export default function OfferPage() {
             <div className="flex-1 flex flex-col gap-2">
               <h2 className="text-lg font-semibold text-gray-800">{offer.product.title}</h2>
               <p className="text-gray-500">Offered Price: <span className="font-medium text-secondary">Rs.{offer.offer}</span></p>
+              <p className="text-gray-400 text-sm">Offered Quantity: <span className="font-medium text-secondary">{offer.quantity}</span></p>
               <p className="text-gray-400 text-sm">Buyer ID: {offer.users.id}</p>
             </div>
             <div className="flex gap-2 mt-2 md:mt-0">

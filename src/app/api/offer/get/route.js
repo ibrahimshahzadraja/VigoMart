@@ -12,9 +12,9 @@ export async function POST(req){
         return new ApiResponse("User not found", null, false, 401);
     }
 
-    const offers = await supabase.from("offer").select("id, offer, users (id), product (id, title, images, price, createdBy), storeId").eq("storeId", storeId);
+    const offers = await supabase.from("offer").select("id, offer, quantity, users (id), product (id, title, images, price, createdBy), storeId").eq("storeId", storeId).is("isAccepted", null);
 
-    if (!offers.data.every(offer => offer.product.createdBy === user.data.id)) {
+    if (!offers.data?.every(offer => offer.product.createdBy === user.data.id)) {
         return new ApiResponse("Forbidden", null, false, 401);
     }
 
